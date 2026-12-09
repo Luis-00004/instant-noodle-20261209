@@ -12,7 +12,7 @@ One genius upgrade for one pack of instant noodles: a ten-second ice-water shock
 python3 main.py
 ```
 
-Writes the line to `entry.txt` (one sentence, 175 characters).
+Writes the line to `/output/entry.txt` (one sentence, 175 characters).
 
 ## The line
 
