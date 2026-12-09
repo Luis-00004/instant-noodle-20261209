@@ -24,12 +24,20 @@ def main():
         assert part, "empty part"
         assert "\n" not in part and "\r" not in part, "part must be plain single-line text"
         assert part == part.strip(), "part must not have leading/trailing whitespace"
+    # Em-dash validation: the line's single "—" (U+2014) joins the action
+    # to the payoff; no ASCII hyphen-minus may stand in as a dash.
+    assert LINE.count("\u2014") == 1, "line must contain exactly one em-dash"
+    assert " - " not in LINE, "ASCII hyphen-minus must not be used as a dash"
     # Whole-line validation: 1-180 chars, exactly one terminal period.
     assert 1 <= len(LINE) <= 180, f"length out of range: {len(LINE)}"
     assert LINE.count(".") == 1 and LINE.endswith("."), "exactly one terminal period"
     assert "\n" not in LINE
     with open("entry.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(LINE + "\n")
+    # Self-check: re-read what was written and prove it is exactly LINE.
+    with open("entry.txt", encoding="utf-8", newline="\n") as f:
+        written = f.read()
+    assert written == LINE + "\n", "entry.txt content differs from LINE"
     print(f"chars={len(LINE)} words={len(LINE.split())}")
     print(LINE)
 
