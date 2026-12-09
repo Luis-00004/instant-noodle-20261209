@@ -32,12 +32,12 @@ def main():
     assert 1 <= len(LINE) <= 180, f"length out of range: {len(LINE)}"
     assert LINE.count(".") == 1 and LINE.endswith("."), "exactly one terminal period"
     assert "\n" not in LINE
-    with open("entry.txt", "w", encoding="utf-8", newline="\n") as f:
+    with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(LINE + "\n")
     # Self-check: re-read what was written and prove it is exactly LINE.
-    with open("entry.txt", encoding="utf-8", newline="\n") as f:
+    with open("/output/entry.txt", encoding="utf-8", newline="\n") as f:
         written = f.read()
-    assert written == LINE + "\n", "entry.txt content differs from LINE"
+    assert written == LINE + "\n", "/output/entry.txt content differs from LINE"
     print(f"chars={len(LINE)} words={len(LINE.split())}")
     print(LINE)
 
